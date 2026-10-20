@@ -1,0 +1,6 @@
+vault.conf
+reports/
+*.csv
+.aws/
+credentials*
+*.pem
