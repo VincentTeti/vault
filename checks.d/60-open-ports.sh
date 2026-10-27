@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+# shellcheck shell=bash
+
+regions=$(aws ec2 describe-regions --query 'Regions[].RegionName' --output text 2>&1)
+rc=$?
+if (( rc != 0 )); then
+  echo "could not list regions: $(first_line "$regions")"
+  exit 3
+fi
+read -r -a region_list <<< "$regions"
+if (( ${#region_list[@]} == 0 )); then
+  echo "AWS returned no regions, so nothing was checked"
+  exit 3
+fi
 
 found=()
 for r in "${region_list[@]}"; do
