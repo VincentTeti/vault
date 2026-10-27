@@ -13,6 +13,11 @@ unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
 export AWS_PROFILE AWS_DEFAULT_REGION="$AWS_REGION" AWS_DEFAULT_OUTPUT=json AWS_PAGER=""
 export KEY_MAX_AGE_DAYS
 export VAULT_DIR="$SCRIPT_DIR"
+export -f first_line
+
+ERR_DIR="$SCRIPT_DIR/reports/errors"
+mkdir -p "$ERR_DIR"
+rm -f "$ERR_DIR"/*.err
 
 declare -a ORDER=()
 declare -A STATUS=() MESSAGE=()
@@ -22,7 +27,7 @@ for check in "$CHECKS_DIR"/*.sh; do
   [[ -x $check ]] || continue
   name=$(basename "$check" .sh)
 
-  out=$(timeout -k 2 "$CHECK_TIMEOUT" "$check" 2>/dev/null)
+  out=$(timeout -k 2 "$CHECK_TIMEOUT" "$check" 2>"$ERR_DIR/$name.err")
   code=$?
 
   if (( code > 3 )); then
@@ -46,5 +51,10 @@ printf '%-22s %-9s %s\n' CHECK STATUS MESSAGE
 for name in "${ORDER[@]}"; do
   printf '%-22s %-9s %s\n' "$name" "$(status_word "${STATUS[$name]}")" "${MESSAGE[$name]}"
 done
+
+
+if [[ -n $(find "$ERR_DIR" -name '*.err' -size +0 -print -quit) ]]; then
+  echo "note: some checks wrote error output, see $ERR_DIR" >&2
+fi
 
 exit "$worst"

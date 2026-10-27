@@ -6,7 +6,7 @@ source "$VAULT_DIR/lib/iam.sh"
 report=$(credential_report 2>&1)
 rc=$?
 if (( rc != 0 )); then
-  echo "could not get credential report: ${report%%$'\n'*}"
+  echo "could not get credential report: $(first_line "$report")"
   exit 3
 fi
 

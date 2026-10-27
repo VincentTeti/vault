@@ -5,7 +5,7 @@ value=$(aws iam get-account-summary --query 'SummaryMap.AccountMFAEnabled' --out
 rc=$?
 
 if (( rc != 0 )); then
-  echo "could not read account summary: ${value%%$'\n'*}"
+  echo "could not read account summary: $(first_line "$value")"
   exit 3
 fi
 

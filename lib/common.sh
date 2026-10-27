@@ -31,3 +31,6 @@ rank() {
     *) echo 3 ;;
   esac
 }
+
+# First non-blank line of a text (AWS errors often start with a blank line)
+first_line() { printf '%s\n' "$1" | sed -n '/[^[:space:]]/{p;q}'; }

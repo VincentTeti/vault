@@ -9,7 +9,7 @@ if (( rc != 0 )); then
     echo "no custom password policy is set. Fix: IAM, Account settings, Edit password policy"
     exit 1
   fi
-  echo "could not read password policy: ${out%%$'\n'*}"
+  echo "could not read password policy: $(first_line "$out")"
   exit 3
 fi
 
