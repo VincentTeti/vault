@@ -26,6 +26,7 @@ worst=0
 for check in "$CHECKS_DIR"/*.sh; do
   [[ -x $check ]] || continue
   name=$(basename "$check" .sh)
+  if [[ -n ${1:-} && $name != *"$1"* ]]; then continue; fi
 
   out=$(timeout -k 2 "$CHECK_TIMEOUT" "$check" 2>"$ERR_DIR/$name.err")
   code=$?
