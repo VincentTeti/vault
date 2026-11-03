@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Fake "aws" for tests. It never talks to AWS: it prints a saved answer
+# from the folder named in FIXTURE_DIR.
+set -u
+
+dir=${FIXTURE_DIR:?FIXTURE_DIR is not set}
+service=${1:-}
+op=${2:-}
+key="${service}_${op}"
+
+# Some commands need an extra part in the file name
+prev=""
+for arg in "$@"; do
+  case $prev in
+    --bucket) key+="_$arg" ;;
+    --region) if [[ $service == ec2 ]]; then key+="_$arg"; fi ;;
+  esac
+  prev=$arg
+done
+
+if [[ -f $dir/$key.err ]]; then
+  cat "$dir/$key.err" >&2
+  exit 254
+elif [[ $key == iam_get-credential-report && -f $dir/credential-report.csv ]]; then
+  base64 -w0 < "$dir/credential-report.csv"
+  echo
+elif [[ -f $dir/$key.json ]]; then
+  cat "$dir/$key.json"
+elif [[ -f $dir/$key.txt ]]; then
+  cat "$dir/$key.txt"
+else
+  echo "fake aws: no fixture for $key" >&2
+  exit 255
+fi

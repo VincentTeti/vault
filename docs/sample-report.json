@@ -1,0 +1,54 @@
+{
+  "generated": "2026-11-03T18:50:24+03:00",
+  "overall": "CRITICAL",
+  "summary": {
+    "OK": 0,
+    "WARNING": 2,
+    "CRITICAL": 5,
+    "UNKNOWN": 0
+  },
+  "findings": [
+    {
+      "check": "10-root-mfa",
+      "status": "CRITICAL",
+      "message": "root account has NO MFA.",
+      "fix": "sign in as root, Security credentials, Assign MFA device"
+    },
+    {
+      "check": "30-access-keys",
+      "status": "CRITICAL",
+      "message": "root account has an active access key.",
+      "fix": "delete it under Security credentials"
+    },
+    {
+      "check": "50-s3-public",
+      "status": "CRITICAL",
+      "message": "public bucket(s): public-bucket.",
+      "fix": "S3, bucket, Permissions, Block public access"
+    },
+    {
+      "check": "60-open-ports",
+      "status": "CRITICAL",
+      "message": "2 security group(s) open to the internet on SSH, RDP or all ports: eu-west-1:sg-ssh eu-west-1:sg-all.",
+      "fix": "EC2, Security groups, edit inbound rules"
+    },
+    {
+      "check": "70-cloudtrail",
+      "status": "CRITICAL",
+      "message": "1 trail(s) exist but none is logging: demo-trail.",
+      "fix": "CloudTrail, Trails, Start logging"
+    },
+    {
+      "check": "20-iam-mfa",
+      "status": "WARNING",
+      "message": "1 of 1 console users without MFA: admin-demo.",
+      "fix": "IAM, Users, Security credentials, Assign MFA device"
+    },
+    {
+      "check": "40-password-policy",
+      "status": "WARNING",
+      "message": "no custom password policy is set.",
+      "fix": "IAM, Account settings, Edit password policy"
+    }
+  ]
+}
