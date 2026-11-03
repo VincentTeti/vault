@@ -43,7 +43,7 @@ Vault exits with the worst result, so it works in scripts and cron jobs.
 ## Setup
 
 ```bash
-git clone https://github.com/<your-github-user>/vault.git
+git clone https://github.com/VincentTeti/vault.git
 cd vault
 cp vault.conf.example vault.conf
 nano vault.conf      # set AWS_PROFILE and AWS_REGION
